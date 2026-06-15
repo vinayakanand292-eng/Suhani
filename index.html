@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Suhani 💖 Friendship</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#1a2a6c,#ff5f6d);
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+/* pages */
+.page{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+}
+.active{display:flex;}
+
+/* buttons */
+button{
+padding:12px 18px;
+margin:10px;
+border:none;
+border-radius:20px;
+font-size:16px;
+cursor:pointer;
+}
+
+.yes{background:#00c853;color:white;}
+.no{background:#d50000;color:white;position:absolute;}
+
+/* box */
+.box{
+background:rgba(0,0,0,0.3);
+padding:20px;
+border-radius:15px;
+max-width:90%;
+}
+
+/* teddy */
+.teddy{
+font-size:80px;
+animation:bounce 1s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+}
+
+/* textarea */
+textarea{
+width:90%;
+height:80px;
+border-radius:10px;
+padding:10px;
+border:none;
+outline:none;
+margin-top:10px;
+}
+
+/* hearts */
+.heart{
+position:absolute;
+top:-10px;
+color:red;
+font-size:20px;
+animation:fall linear infinite;
+opacity:0.8;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10px);}
+100%{transform:translateY(110vh);}
+}
+
+/* START SCREEN */
+#startScreen{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:linear-gradient(135deg,#000,#ff5f6d);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:9999;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<iframe id="music"
+width="0" height="0"
+src="https://www.youtube.com/embed/LUgpPmj6nR8?autoplay=0"
+frameborder="0"
+allow="autoplay">
+</iframe>
+
+<!-- START SCREEN -->
+<div id="startScreen">
+<h2>🎵 Tap to Start Experience</h2>
+<button onclick="startEverything()"
+style="padding:15px 25px;font-size:18px;border:none;border-radius:20px;background:#00c853;color:white;">
+Start 💖</button>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page" id="p1">
+<h1>Kya tum meri sabse acchi dost banogi Suhani? 💖</h1>
+
+<div style="position:relative;">
+<button class="yes" onclick="next(2)">YES 😊</button>
+<button class="no" id="noBtn">NO 😏</button>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+<div class="box">
+<h2>Why you are my friend Suhani? 💖</h2>
+<p>
+• You understand me 🤝<br>
+• You care without reason 💕<br>
+• You always make me smile 😊<br>
+• You are special 🌸<br>
+</p>
+<button onclick="next(3)">Next ➡️</button>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+<div class="box">
+<h2>Shayari ✨</h2>
+<p>
+Dosti ka rishta kabhi tootne na denge,<br>
+Tumhari muskaan kabhi khone na denge,<br>
+Suhani tum meri zindagi ka wo hissa ho,<br>
+Jise kabhi door hone na denge ❤️
+</p>
+<button onclick="next(4)">Next ➡️</button>
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+<div class="box">
+<div class="teddy">🧸</div>
+<h2>Cute Teddy</h2>
+<p>Suhani always with you 💖</p>
+<button onclick="next(5)">Final Page ➡️</button>
+</div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+<div class="box">
+<h2>💌 Send Your Reply</h2>
+
+<textarea id="msg" placeholder="Write your reply here..."></textarea>
+
+<br>
+
+<button class="yes" onclick="sendReply()">Send Reply 📩</button>
+<button onclick="hug()">Hug 🤗</button>
+
+<p id="output" style="margin-top:15px;font-weight:bold;"></p>
+</div>
+</div>
+
+<script>
+
+let noBtn;
+
+function startEverything(){
+document.getElementById("startScreen").style.display="none";
+
+let m=document.getElementById("music");
+m.src="https://www.youtube.com/embed/LUgpPmj6nR8?autoplay=1";
+
+document.getElementById("p1").classList.add("active");
+
+noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",function(){
+let x=Math.random()*200;
+let y=Math.random()*200;
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+});
+}
+
+function next(n){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('p'+n).classList.add('active');
+}
+
+function sendReply(){
+let text=document.getElementById("msg").value;
+if(text.trim()==""){
+document.getElementById("output").innerHTML="❌ Please write something!";
+}else{
+document.getElementById("output").innerHTML="📩 Reply Sent: "+text;
+}
+}
+
+function hug(){
+document.getElementById("output").innerHTML="🤗 Virtual Hug Sent! 💖";
+}
+
+function createHeart(){
+let h=document.createElement("div");
+h.classList.add("heart");
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+}
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
